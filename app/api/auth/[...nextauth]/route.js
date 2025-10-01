@@ -15,17 +15,25 @@ export const authoptions = NextAuth({
             password: { label: "Password", type: "password" }
         },
         async authorize(credentials) {
+            console.log("Credentials", credentials)
             await connectDB();
             const user = await User.findOne({ email: credentials.email });
-            const isValid = await bcrypt.compare(credentials.password, user.password);
+            let isValid;
+            if(user){
 
+                isValid = await bcrypt.compare(credentials.password, user.password);
+                console.log("isValid", isValid);
+            }
 
+            if (!user) {
+
+                // return NextResponse.json({ error: "User not found" ,ok:false,  status: 401 });
+                throw new Error("User not found");
+            }
             if (!isValid) {
                 throw new Error("Password incorrect");
             }
-            if (!user) {
-                throw new Error("User not found");
-            }
+
 
 
 
@@ -60,10 +68,10 @@ export const authoptions = NextAuth({
                         profilepic: null,
                         remember: false,
                         provider: "google",
-                        dob:null,
-                        bio:null,
-                        links:[],
-                        password:null,
+                        dob: null,
+                        bio: null,
+                        links: [],
+                        password: null,
                     })
                 }
                 return true
@@ -79,10 +87,10 @@ export const authoptions = NextAuth({
                         profilepic: user.image,
                         remember: false,
                         provider: "github",
-                        dob:null,
-                        bio:null,
-                        links:[],
-                        password:null,
+                        dob: null,
+                        bio: null,
+                        links: [],
+                        password: null,
                     })
                 }
                 if (currentUser) {
@@ -118,9 +126,9 @@ export const authoptions = NextAuth({
         async session({ session, token }) {
             await connectDB()
             let dbUser
-            if(session){
+            if (session) {
 
-                 dbUser = await User.findOne({ email: session.user.email });
+                dbUser = await User.findOne({ email: session.user.email });
             }
             session.user.id = token.id
             session.user.name = token.name

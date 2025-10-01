@@ -67,7 +67,7 @@ export async function POST(req) {
         await Otp.deleteOne({ _id: otpEntry._id });
 
         return NextResponse.json(
-            { message: "User created successfully", user: { id: newUser._id, email: newUser.email } },
+            { message: "User created successfully",ok:true, user: { id: newUser._id, email: newUser.email } },
             { status: 201 }
         )
     } catch (err) {
