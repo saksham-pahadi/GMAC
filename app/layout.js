@@ -5,6 +5,8 @@ import Footer from "@/component/Footer";
 import SessionWrapper from "@/component/SessionWrapper";
 import Script from "next/script";
 
+import ReduxProvider from "@/component/ReduxProvider";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,9 +30,11 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased cursor-default`}
       > <SessionWrapper>
-          <Navbar />
-          {children}
-          <Footer />
+           <ReduxProvider>
+            <Navbar />
+            {children}
+            <Footer />
+           </ReduxProvider>
           <Script src="https://cdn.lordicon.com/lordicon.js" strategy="afterInteractive" />
           <Script src="https://sdk.cashfree.com/js/v3/cashfree.js" strategy="afterInteractive" />
         </SessionWrapper>

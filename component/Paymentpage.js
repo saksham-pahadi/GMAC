@@ -54,7 +54,8 @@ const Paymentpage = ({ username }) => {
                 "customer": {
                     "id": "cust_101",
                     "email": session.user.email,
-                    "phone": "9999999999"
+                    "phone": "9999999999",
+                    "name": session.user.name
                 }
             });
 

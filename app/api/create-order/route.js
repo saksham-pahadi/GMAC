@@ -32,6 +32,7 @@ export async function POST(req) {
         customer_id: body.customer.id,
         customer_email: body.customer.email,
         customer_phone: body.customer.phone,
+        customer_name: body.customer.name,
       },
       order_meta: {
         return_url: `${process.env.NEXT_PUBLIC_BASE_URL}/payment/result?order_id=${order_Id}`,

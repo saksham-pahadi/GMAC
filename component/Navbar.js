@@ -9,7 +9,7 @@ const Navbar = () => {
     const pathname = usePathname();
     const { data: session } = useSession()
     const [PFP, setPFP] = useState("")
-    const showNavbar = ["/", "/login"].includes(pathname);
+    const showNavbar = ["/", "/login","/payment"].includes(pathname);
 
 
 
