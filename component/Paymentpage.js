@@ -15,7 +15,7 @@ const Paymentpage = ({ username }) => {
     //   const [loading, setLoading] = useState(false);
     const isProd = process.env.NEXT_PUBLIC_CASHFREE_ENV === "prod";
 
-    
+
 
     async function loadCashfreeSdk() {
         if (window.Cashfree) return window.Cashfree;
@@ -68,15 +68,15 @@ const Paymentpage = ({ username }) => {
 
             const createResp = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/create-order`, requestOptions);
 
-            
+
             const createJson = await createResp.json();
             if (!createResp.ok || !createJson) {
                 setMsg("Create order failed: " + JSON.stringify(createJson));
                 setLoading(false);
                 return;
             }
-            else{
-                
+            else {
+
                 console.log("createResp --->", createResp);
             }
 
@@ -100,6 +100,12 @@ const Paymentpage = ({ username }) => {
             const result = await cashfree.checkout({
                 paymentSessionId,
                 returnUrl,
+                theme: {
+                    color: "#1a73e8",
+                    backgroundColor: "#ffffff",
+                    logo: `${process.env.NEXT_PUBLIC_URL}/GMAC.png`,
+                    merchantName: "GMAC SPACE",
+                },
             });
 
             if (result?.error) {
@@ -153,22 +159,22 @@ const Paymentpage = ({ username }) => {
                 <div className="flex gap-2 mt-2 ">
 
                     <button className="bg-white border-2 p-3 rounded-lg" onClick={() => { setpaymentform({ amount: 100 }) }}>
-                        pay ₹100
+                         ₹100
                     </button>
                     <button className="bg-white border-2 p-3 rounded-lg" onClick={() => { setpaymentform({ amount: 200 }) }}>
-                        pay ₹200
+                         ₹200
                     </button>
                     <button className="bg-white border-2 p-3 rounded-lg" onClick={() => { setpaymentform({ amount: 500 }) }}>
-                        pay ₹500
+                         ₹500
                     </button>
 
                 </div>
                 <textarea onChange={handleChange} value={paymentform.message} name='message' className='bg-white my-2 rounded-lg border-2 border-slate-800 w-full p-2' id="" placeholder='Enter Message'></textarea>
-                <button onClick={(e) => { handlePay(e) }} disabled={loading} type="button" className="w-full mx-auto text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br hover:shadow-lg hover:shadow-blue-500/50 hover:dark:shadow-lg hover:dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 transition-all duration-100 ease-out ">{loading ? "Processing..." : `Pay`}</button>
+                <button onClick={(e) => { handlePay(e) }} disabled={loading} type="button" className="w-full mx-auto text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br hover:shadow-lg hover:shadow-blue-500/50 hover:dark:shadow-lg hover:dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 transition-all duration-100 ease-out ">{loading ? "Processing..." : `Donate`}</button>
 
 
 
-                
+
 
 
 

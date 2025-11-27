@@ -19,6 +19,38 @@
   }
 }
 
+@keyframes spin {
+  from {rotate: 0deg;}
+  to {rotate: 360deg;}
+}
+@keyframes happyspin {
+  0%, 100% {rotate: -10deg;}
+  50% {rotate: 20deg;}
+}
+
+@keyframes updown {
+  0%, 100% {transform: translateY(0);}
+  50% {transform: translateY(-20px);}
+}
+.spin {
+  animation: spin 5s linear infinite;
+}
+.updown {
+  animation: updown 3s ease-in-out infinite;
+}
+.updown2 {
+  animation: updown 4s ease-in-out infinite;
+}
+.updown3 {
+  animation: updown 5s ease-in-out infinite;
+}
+.happyspin {
+  animation: happyspin 5s ease-in-out infinite;
+}
+.happyspin2 {
+  animation: happyspin 4s ease-in-out infinite;
+}
+
 .no-scrollbar::-webkit-scrollbar {
         display: none;
       }

@@ -33,7 +33,7 @@ import AddToPhotosRoundedIcon from '@mui/icons-material/AddToPhotosRounded';
 import ListRoundedIcon from '@mui/icons-material/ListRounded';
 
 const HomePage = () => {
-  const [value, setValue] = useState('recents');
+  const [value, setValue] = useState('Home');
   const { data: session } = useSession()
   const [aside, setaside] = useState(false)
   const [pannel, setpannel] = useState("Home")

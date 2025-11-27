@@ -8,8 +8,8 @@ export async function POST(req) {
     const isProd = process.env.CASHFREE_ENV === "prod";
 
     const BASE_URL = isProd
-    ? process.env.CF_API_BASE_PROD
-    : process.env.CF_API_BASE_TEST
+      ? process.env.CF_API_BASE_PROD
+      : process.env.CF_API_BASE_TEST
 
     const APP_ID = isProd
       ? process.env.CASHFREE_APP_ID_PROD
@@ -21,7 +21,7 @@ export async function POST(req) {
 
     // Build return URL safely (avoid double slashes)
     // const baseUrl = process.env.NEXT_PUBLIC_BASE_URL?.replace(/\/+$/, "");
-    const order_Id=`order_${Date.now()}`
+    const order_Id = `order_${Date.now()}`
     // const returnUrl = `${baseUrl}/payment/result?order_id=${order_Id}`;
 
     const payload = {
@@ -36,6 +36,11 @@ export async function POST(req) {
       },
       order_meta: {
         return_url: `${process.env.NEXT_PUBLIC_BASE_URL}/payment/result?order_id=${order_Id}`,
+      },
+      order_note: "Support from your fan",
+      order_tags: {
+        display_name: "GMAC SPACE",
+        logo: `${process.env.NEXTAUTH_URL}/GMAC.png`,
       },
     };
 
@@ -55,7 +60,7 @@ export async function POST(req) {
     });
 
     const data = await res.json();
-    console.log("Data",data)
+    console.log("Data", data)
 
     if (!res.ok) {
       console.error("❌ Cashfree error:", data);

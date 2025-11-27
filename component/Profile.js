@@ -132,7 +132,7 @@ const Profile = ({ Username }) => {
       setpicture(USER.profilepic)
       // setlinks(USER.links)
       setProfileForm({ ...ProfileForm, bio: USER.bio })
-      
+
       setSaveloading(false)
       setedit(false)
       return
@@ -268,10 +268,10 @@ const Profile = ({ Username }) => {
   }
   else {
 
-     const posts = Array.from({ length: 50 });
-     const followers = Array.from({ length: 371 });
-     const followings = Array.from({ length: 72 });
-     const [section, setsection] = useState("posts")
+    const posts = Array.from({ length: 50 });
+    const followers = Array.from({ length: 371 });
+    const followings = Array.from({ length: 72 });
+    const [section, setsection] = useState("posts")
 
     return (<>
       <div className='md:hidden h-10 fixed top-0 w-full  flex justify-between px-5 items-center z-10 bg-white'>
@@ -340,8 +340,8 @@ const Profile = ({ Username }) => {
 
           {!edit && <>
             <h3 className='text-xl font-bold'>{USER.name}</h3><h3>@{USER.username}</h3>
-            <p className='text-center md:text-left'>{USER.bio}</p>
-            <div>
+            <p className='text-center text-gray-500 md:text-left'>{USER.bio}</p>
+            <div className='flex flexwrap gap-2 mt-3 items-center justify-start'>
               {links && links.map((item, index) => {
                 return (<div key={item.link} className='text-purple-700 font-semibold'><a className='flex items-center justify-start gap-1 text-[12px]' target='_blank' href={item.link}><LaunchTwoToneIcon fontSize='inherit' />{item.linktext}</a></div>)
 
@@ -470,7 +470,7 @@ const Profile = ({ Username }) => {
 
               UpdateProfile()
             }
-          }}>{Saveloading ?"Loading..." : `${!edit ? "Edit Profile" : "Save"}`}</button>
+          }}>{Saveloading ? "Loading..." : `${!edit ? "Edit Profile" : "Save"}`}</button>
         </aside>
 
 
@@ -491,7 +491,9 @@ const Profile = ({ Username }) => {
                   state="hover-looking-around"
                   style={{ "width": 33 }}>
                 </lord-icon>
-                <span className='mt-1'>Subhanm donated <span className='font-bold'>₹30</span>  with message  "I support you bro. Lots of ❤️"</span>
+                <span className='mt-1'><span className='font-bold'>
+
+                  Subham </span> donated <span className='font-bold'>₹30</span>  with message  "I support you bro. Lots of ❤️"</span>
               </li>
               <li className='flex items-start my-4 gap-2'>
                 <lord-icon
@@ -501,7 +503,7 @@ const Profile = ({ Username }) => {
                   state="hover-looking-around"
                   style={{ "width": 33 }}>
                 </lord-icon>
-                <span className='mt-1'>Subhanm donated <span className='font-bold'>₹30</span>  with message  "I support you bro. Lots of ❤️"</span>
+                <span className='mt-1'><span className='font-bold'>Ankit</span>  donated <span className='font-bold'>₹50</span>  with message  "Amazing Projects ❤️"</span>
               </li>
               <li className='flex items-start my-4 gap-2'>
                 <lord-icon
@@ -511,7 +513,7 @@ const Profile = ({ Username }) => {
                   state="hover-looking-around"
                   style={{ "width": 33 }}>
                 </lord-icon>
-                <span className='mt-1'>Subhanm donated <span className='font-bold'>₹30</span>  with message  "I support you bro. Lots of ❤️"</span>
+                <span className='mt-1'><span className='font-bold'>Vishal</span>  donated <span className='font-bold'>₹100</span>  with message  "Inspired with your creative ideas ❤️"</span>
               </li>
               <li className='flex items-start my-4 gap-2'>
                 <lord-icon
@@ -521,7 +523,7 @@ const Profile = ({ Username }) => {
                   state="hover-looking-around"
                   style={{ "width": 33 }}>
                 </lord-icon>
-                <span className='mt-1'>Subhanm donated <span className='font-bold'>₹30</span>  with message  "I support you bro. Lots of ❤️"</span>
+                <span className='mt-1'><span className='font-bold'>Harsh</span>  donated <span className='font-bold'>₹50</span>  with message  "A little support from your fan! ❤️"</span>
               </li>
               <li className='flex items-start my-4 gap-2'>
                 <lord-icon
@@ -531,7 +533,7 @@ const Profile = ({ Username }) => {
                   state="hover-looking-around"
                   style={{ "width": 33 }}>
                 </lord-icon>
-                <span className='mt-1'>Subhanm donated <span className='font-bold'>₹30</span>  with message  "I support you bro. Lots of ❤️"</span>
+                <span className='mt-1'><span className='font-bold'>Subh</span>  donated <span className='font-bold'>₹70</span>  with message  "I support you bro. Lots of ❤️"</span>
               </li>
               <li className='flex items-start my-4 gap-2'>
                 <lord-icon
@@ -541,7 +543,7 @@ const Profile = ({ Username }) => {
                   state="hover-looking-around"
                   style={{ "width": 33 }}>
                 </lord-icon>
-                <span className='mt-1'>Subhanm donated <span className='font-bold'>₹30</span>  with message  "I support you bro. Lots of ❤️"</span>
+                <span className='mt-1'><span className='font-bold'>Akshay</span>  donated <span className='font-bold'>₹80</span>  with message  "I support you bro. Lots of ❤️"</span>
               </li>
               <li className='flex items-start my-4 gap-2'>
                 <lord-icon
@@ -551,7 +553,7 @@ const Profile = ({ Username }) => {
                   state="hover-looking-around"
                   style={{ "width": 33 }}>
                 </lord-icon>
-                <span className='mt-1'>Subhanm donated <span className='font-bold'>₹30</span>  with message  "I support you bro. Lots of ❤️"</span>
+                <span className='mt-1'><span className='font-bold'>Subhanm</span>  donated <span className='font-bold'>₹30</span>  with message  "I support you bro. Lots of ❤️"</span>
               </li>
 
 
@@ -563,9 +565,9 @@ const Profile = ({ Username }) => {
       </div>
       <section className='section   mx-auto  h-[100vh] w-full   p-0 sm:gap-5 flex-wrap  mb-5 '>
         <div className='postNav w-full bg-white text-center font-semibold flex justify-around items-center border-t-[1px] border-b-[1px] border-gray-400 h-fit   '>
-          <div onClick={()=>{setsection("posts")}} className={`  ${section=="posts"?"w-1/3 h-fit py-2 bg-purple-100":"w-1/3 h-fit py-2"}`}> <span>{posts.length}</span><p>Post</p> </div>
-          <div onClick={()=>{setsection("followers")}} className={`  ${section=="followers"?"w-1/3 h-fit py-2 bg-purple-100":"w-1/3 h-fit py-2"}`}> <span>{followers.length}</span><p>Followers</p></div>
-          <div onClick={()=>{setsection("followings")}} className={`  ${section=="followings"?"w-1/3 h-fit py-2 bg-purple-100":"w-1/3 h-fit py-2"}`}> <span>{followings.length}</span><p>Following</p></div>
+          <div onClick={() => { setsection("posts") }} className={`  ${section == "posts" ? "w-1/3 h-fit py-2 bg-purple-100" : "w-1/3 h-fit py-2"}`}> <span>{posts.length}</span><p>Post</p> </div>
+          <div onClick={() => { setsection("followers") }} className={`  ${section == "followers" ? "w-1/3 h-fit py-2 bg-purple-100" : "w-1/3 h-fit py-2"}`}> <span>{followers.length}</span><p>Followers</p></div>
+          <div onClick={() => { setsection("followings") }} className={`  ${section == "followings" ? "w-1/3 h-fit py-2 bg-purple-100" : "w-1/3 h-fit py-2"}`}> <span>{followings.length}</span><p>Following</p></div>
         </div>
 
 
@@ -573,7 +575,7 @@ const Profile = ({ Username }) => {
 
 
 
-         {section == "posts" && <div className="grid grid-cols-3 gap-[1px] sm:gap-4 md:gap-6 sm:my-5   ">
+          {section == "posts" && <div className="grid grid-cols-3 gap-[1px] sm:gap-4 md:gap-6 sm:my-5   ">
             {posts.map((_, i) => (
               <div
                 key={i}
@@ -591,7 +593,7 @@ const Profile = ({ Username }) => {
           </div>}
 
 
-         {section == "followers" && <div className=" md:w-1/2  mt-2 mx-2  sm:mx-auto   ">
+          {section == "followers" && <div className=" md:w-1/2  mt-2 mx-2  sm:mx-auto   ">
             {posts.map((_, i) => (
               <div key={i} className=' mt-2 p-2 px-4 rounded-lg flex items-center hover:shadow-xl border-[1px] border-transparent hover:border-black justify-between '>
                 <div className='flex items-center justify-start gap-2 cursor-pointer' >
@@ -608,7 +610,7 @@ const Profile = ({ Username }) => {
             ))}
           </div>}
 
-         {section == "followings" && <div className=" md:w-1/2 mt-2 mx-2  sm:mx-auto   ">
+          {section == "followings" && <div className=" md:w-1/2 mt-2 mx-2  sm:mx-auto   ">
             {posts.map((_, i) => (
               <div key={i} className=' mt-2 p-2 px-4 rounded-lg flex items-center hover:shadow-xl border-[1px] border-transparent hover:border-black justify-between '>
                 <div className='flex items-center justify-start gap-2 cursor-pointer' >
