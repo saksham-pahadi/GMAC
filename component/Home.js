@@ -1,4 +1,5 @@
-import React from 'react'
+"use client"
+import React,{useState, useEffect} from 'react'
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import AssistantRoundedIcon from '@mui/icons-material/AssistantRounded';
@@ -17,6 +18,23 @@ const Home = ({ USER }) => {
 
     const posts = Array.from({ length: 50 });
     const suggestedUsers = Array.from({ length: 50 });
+    const [suggested, setsuggested] = useState([]);
+
+    useEffect(() => {
+        const getusers = async () => {
+
+            const UserData = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/getusers/${session.user.email}`)
+            const User = await UserData.json()
+            setsuggested(User)
+            console.log("suggested", suggested)
+
+
+
+            return User;
+
+        }
+        getusers()
+    }, [])
     return (
         <>
             <div className='left w-full lg:w-2/3 border-r border-gray-400  min-h-screen overflow-y-scroll no-scrollbar'>
@@ -60,20 +78,20 @@ const Home = ({ USER }) => {
 
                 <div className="posts sm:px-5 h-fit mb-15 md:mb-0">
 
-                    {posts.map((_, i) => (<div key={i}>
+                    {suggested.map(( i,k) => (<div key={k}>
 
                         <div className="post   h-fit w-full sm:w-2/3 sm:mx-auto my-2 ">
                             <div className='h-13 px-2 flex items-center justify-between border-b-[1px] border-gray-200'>
                                 <div className='flex  gap-2 items-center'>
-                                    {session.user.image ? <img className='h-7 md:h-10 rounded-full' src={`${session.user.image}`} alt="" /> : <div className='h-10 w-10  bg-slate-600 flex items-center justify-center rounded-full text-2xl'>{session.user.name.split("")[0].toUpperCase()}</div>}
-                                    <p className='text-sm font-semibold '>{USER.username}<span className='text-gray-500 font-normal text-sm '> . 2d</span> </p>
+                                    {i.profilepic ? <img className='h-7 md:h-10 rounded-full' src={`${i.profilepic}`} alt="" /> : <div className='h-10 w-10  bg-slate-600 flex items-center justify-center rounded-full text-2xl'>{i.name.split("")[0].toUpperCase()}</div>}
+                                    <p className='text-sm font-semibold '>{i.username}<span className='text-gray-500 font-normal text-sm '> . 2d</span> </p>
                                 </div>
                                 <div className='text-3xl'>
                                     <MoreHorizIcon sx={{ color: "#6a1b9a" }} fontSize='inherit' />
                                 </div>
 
                             </div>
-                            <img className='h-fit w-full' src={`https://picsum.photos/400?random=${i}`}
+                            <img className='h-fit w-full' src={`https://picsum.photos/400?random=${k}`}
                                 alt={`Post ${i}`} />
                             <div className='h-fit px-1 flex items-center justify-between '>
                                 <div className='flex gap-2'>
@@ -86,9 +104,8 @@ const Home = ({ USER }) => {
                                 </div>
                             </div>
                             <div className='h-fit px-1 '>
-                                <p className='font-semibold'>{USER.username}</p>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolore alias repudiandae deserunt delectus cum et eveniet vel, ea eum maiores ullam quidem nisi temporibus aliquam in molestias quo sint veritatis.</p>
-                                <p>Comments</p>
+                                <p className='font-semibold'>{i.username}</p>
+                                <p>{i.bio}</p>
                             </div>
 
                         </div>
@@ -131,13 +148,13 @@ const Home = ({ USER }) => {
 
                 <div className='px-3 mt-2 h-[80vh] overflow-y-scroll'>
 
-                    {suggestedUsers.map((_, i) => (<div key={i} className=' mt-2 p-2 px-4 rounded-lg flex items-center hover:shadow-xl border-[1px] border-transparent hover:border-black justify-between '>
+                    {suggested.map((i) => (<div key={i} className=' mt-2 p-2 px-4 rounded-lg flex items-center hover:shadow-xl border-[1px] border-transparent hover:border-black justify-between '>
                         <div className='flex items-center justify-start gap-2 cursor-pointer' >
-                            {session.user.image ? <img className='h-13 rounded-full' src={`${session.user.image}`} alt="" /> : <div className='h-13 w-13  bg-slate-600 flex items-center justify-center rounded-full text-2xl'>{session.user.name.split("")[0].toUpperCase()}</div>}
+                            {i.profilepic ? <img className='h-13 rounded-full' src={`${i.profilepic}`} alt="" /> : <div className='h-13 w-13  bg-slate-600 flex items-center justify-center rounded-full text-2xl'>{i.name.split("")[0].toUpperCase()}</div>}
 
                             <div>
-                                <p className='font-bold'>{USER.username}</p>
-                                <p>{USER.name}</p>
+                                <p className='font-bold'>{i.username}</p>
+                                <p>{i.name}</p>
                             </div>
                         </div>
 

@@ -1,5 +1,5 @@
 "use client"
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, use } from 'react'
 import Image from 'next/image'
 import { redirect } from 'next/navigation'
 import { useSession, signIn, signOut } from "next-auth/react"
@@ -37,6 +37,9 @@ const Profile = ({ Username }) => {
   const [loading, setLoading] = useState(false);
   const [Saveloading, setSaveloading] = useState(false)
   const [imageUrl, setImageUrl] = useState(null);
+
+
+
 
 
   const handleChange = (e) => {
@@ -268,10 +271,35 @@ const Profile = ({ Username }) => {
   }
   else {
 
-    const posts = Array.from({ length: 50 });
-    const followers = Array.from({ length: 371 });
-    const followings = Array.from({ length: 72 });
+    
+  const [followers, setfollowers] = useState([]);
+
+    const posts = Array.from({ length: 34 });
+    const follower = Array.from({ length: 45 });
+    const followings = Array.from({ length: 50 });
     const [section, setsection] = useState("posts")
+
+   
+useEffect(() => {
+      const getuser = async () => {
+
+        const UserData = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/getusers/${session.user.email}`)
+        const User = await UserData.json()
+        setfollowers(User)
+        // console.log("followers", User)
+        console.log("followers", followers)
+
+
+
+        return User;
+
+      }
+      getuser()
+    }, [section])
+
+      
+
+    
 
     return (<>
       <div className='md:hidden h-10 fixed top-0 w-full  flex justify-between px-5 items-center z-10 bg-white'>
@@ -565,9 +593,9 @@ const Profile = ({ Username }) => {
       </div>
       <section className='section   mx-auto  h-[100vh] w-full   p-0 sm:gap-5 flex-wrap  mb-5 '>
         <div className='postNav w-full bg-white text-center font-semibold flex justify-around items-center border-t-[1px] border-b-[1px] border-gray-400 h-fit   '>
-          <div onClick={() => { setsection("posts") }} className={`  ${section == "posts" ? "w-1/3 h-fit py-2 bg-purple-100" : "w-1/3 h-fit py-2"}`}> <span>{posts.length}</span><p>Post</p> </div>
+          <div onClick={() => { setsection("posts")  }} className={`  ${section == "posts" ? "w-1/3 h-fit py-2 bg-purple-100" : "w-1/3 h-fit py-2"}`}> <span>{posts.length}</span><p>Post</p> </div>
           <div onClick={() => { setsection("followers") }} className={`  ${section == "followers" ? "w-1/3 h-fit py-2 bg-purple-100" : "w-1/3 h-fit py-2"}`}> <span>{followers.length}</span><p>Followers</p></div>
-          <div onClick={() => { setsection("followings") }} className={`  ${section == "followings" ? "w-1/3 h-fit py-2 bg-purple-100" : "w-1/3 h-fit py-2"}`}> <span>{followings.length}</span><p>Following</p></div>
+          <div onClick={() => { setsection("followings") }} className={`  ${section == "followings" ? "w-1/3 h-fit py-2 bg-purple-100" : "w-1/3 h-fit py-2"}`}> <span>{followers.length}</span><p>Following</p></div>
         </div>
 
 
@@ -594,14 +622,14 @@ const Profile = ({ Username }) => {
 
 
           {section == "followers" && <div className=" md:w-1/2  mt-2 mx-2  sm:mx-auto   ">
-            {posts.map((_, i) => (
+            {followers.map((i) => (
               <div key={i} className=' mt-2 p-2 px-4 rounded-lg flex items-center hover:shadow-xl border-[1px] border-transparent hover:border-black justify-between '>
                 <div className='flex items-center justify-start gap-2 cursor-pointer' >
-                  {session.user.image ? <img className='h-13 rounded-full' src={`${session.user.image}`} alt="" /> : <div className='h-13 w-13  bg-slate-600 flex items-center justify-center rounded-full text-2xl'>{session.user.name.split("")[0].toUpperCase()}</div>}
+                  {i.profilepic ? <img className='h-13 rounded-full' src={`${i.profilepic}`} alt="" /> : <div className='h-13 w-13  bg-slate-600 flex items-center justify-center rounded-full text-2xl'>{i.name.split("")[0].toUpperCase()}</div>}
 
                   <div>
-                    <p className='font-bold'>{USER.username}</p>
-                    <p>{USER.name}</p>
+                    <p className='font-bold'>{i.username}</p>
+                    <p>{i.name}</p>
                   </div>
                 </div>
 
@@ -611,14 +639,14 @@ const Profile = ({ Username }) => {
           </div>}
 
           {section == "followings" && <div className=" md:w-1/2 mt-2 mx-2  sm:mx-auto   ">
-            {posts.map((_, i) => (
+            {followers.map((i) => (
               <div key={i} className=' mt-2 p-2 px-4 rounded-lg flex items-center hover:shadow-xl border-[1px] border-transparent hover:border-black justify-between '>
                 <div className='flex items-center justify-start gap-2 cursor-pointer' >
-                  {session.user.image ? <img className='h-13 rounded-full' src={`${session.user.image}`} alt="" /> : <div className='h-13 w-13  bg-slate-600 flex items-center justify-center rounded-full text-2xl'>{session.user.name.split("")[0].toUpperCase()}</div>}
+                  {session.user.image ? <img className='h-13 rounded-full' src={`${i.profilepic}`} alt="" /> : <div className='h-13 w-13  bg-slate-600 flex items-center justify-center rounded-full text-2xl'>{session.user.name.split("")[0].toUpperCase()}</div>}
 
                   <div>
-                    <p className='font-bold'>{USER.username}</p>
-                    <p>{USER.name}</p>
+                    <p className='font-bold'>{i.username}</p>
+                    <p>{i.name}</p>
                   </div>
                 </div>
 

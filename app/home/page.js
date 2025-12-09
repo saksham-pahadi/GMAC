@@ -40,6 +40,7 @@ const HomePage = () => {
 
   const [picture, setpicture] = useState(null)
   const [USER, setUSER] = useState({})
+  
 
   const [sideOptions, setsideOptions] = useState({ Home: true, Search: false, Explore: false, Projects: false, Message: false, Notification: false, Create: false, Profile: false, More: false })
 
@@ -63,6 +64,8 @@ const HomePage = () => {
       return User.getuser[0];
 
     }
+
+   
 
     getuser()
 
@@ -213,7 +216,7 @@ const HomePage = () => {
 
         {pannel == "Home" && <div className=" flex h-screen overflow-scroll no-scrollbar ">
 
-         <Home USER={USER} />
+          <Home USER={USER} />
 
         </div>}
 
@@ -298,170 +301,7 @@ const HomePage = () => {
 
 
 
-    {/* Bottom Navigation  */}
-    {/* <div className='md:hidden fixed bottom-0 w-full bg-red-200'>
-      <BottomNavigation value={value} onChange={handleChange}>
-        <BottomNavigationAction
-          label="Recents"
-          value="recents"
-          icon={<RestoreIcon />}
-        />
-        <BottomNavigationAction
-          label="Favorites"
-          value="favorites"
-          icon={<FavoriteIcon />}
-        />
-        <BottomNavigationAction
-          label="Nearby"
-          value="nearby"
-          icon={<LocationOnIcon />}
-        />
-        <BottomNavigationAction
-          label="chat"
-          value="chat"
-          icon={<ChatIcon />}
-        />
-        <BottomNavigationAction
-          label="home"
-          value="home"
-          icon={<ChatIcon />}
-        />
-        <BottomNavigationAction label="Folder" value="folder" icon={<FolderIcon />} />
-      </BottomNavigation>
 
-    </div> */}
-
-
-
-    {/* <div className="md:hidden fixed bottom-0 w-full bg-red-200">
-  <BottomNavigation
-    value={value}
-    onChange={handleChange}
-    sx={{
-      display: "flex",
-    }}
-  >
-    <BottomNavigationAction
-      label="Recents"
-      value="recents"
-      icon={<RestoreIcon />}
-      sx={{ flex: 1, minWidth: 0 }}
-    />
-    <BottomNavigationAction
-      label="Favorites"
-      value="favorites"
-      icon={<FavoriteIcon />}
-      sx={{ flex: 1, minWidth: 0 }}
-    />
-    <BottomNavigationAction
-      label="Nearby"
-      value="nearby"
-      icon={<LocationOnIcon />}
-      sx={{ flex: 1, minWidth: 0 }}
-    />
-    <BottomNavigationAction
-      label="Chat"
-      value="chat"
-      icon={<ChatIcon />}
-      sx={{ flex: 1, minWidth: 0 }}
-    />
-    <BottomNavigationAction
-      label="Home"
-      value="home"
-      icon={<ChatIcon />}
-      sx={{ flex: 1, minWidth: 0 }}
-    />
-    <BottomNavigationAction
-      label="Folder"
-      value="folder"
-      icon={<FolderIcon />}
-      sx={{ flex: 1, minWidth: 0 }}
-    />
-  </BottomNavigation>
-</div> */}
-
-    {/* <div className="md:hidden fixed bottom-0 w-full bg-red-200">
-  <BottomNavigation
-    value={value}
-    onChange={handleChange}
-    sx={{
-      display: "flex",
-    }}
-  >
-    <BottomNavigationAction
-      label="Recents"
-      value="recents"
-      icon={<RestoreIcon />}
-      sx={{
-        flex: 1,
-        minWidth: 0,
-        "& .MuiBottomNavigationAction-label": {
-          fontSize: "0.65rem", // smaller font size
-        },
-      }}
-    />
-    <BottomNavigationAction
-      label="Favorites"
-      value="favorites"
-      icon={<FavoriteIcon />}
-      sx={{
-        flex: 1,
-        minWidth: 0,
-        "& .MuiBottomNavigationAction-label": {
-          fontSize: "0.65rem",
-        },
-      }}
-    />
-    <BottomNavigationAction
-      label="Nearby"
-      value="nearby"
-      icon={<LocationOnIcon />}
-      sx={{
-        flex: 1,
-        minWidth: 0,
-        "& .MuiBottomNavigationAction-label": {
-          fontSize: "0.65rem",
-        },
-      }}
-    />
-    <BottomNavigationAction
-      label="Chat"
-      value="chat"
-      icon={<ChatIcon />}
-      sx={{
-        flex: 1,
-        minWidth: 0,
-        "& .MuiBottomNavigationAction-label": {
-          fontSize: "0.65rem",
-        },
-      }}
-    />
-    <BottomNavigationAction
-      label="Home"
-      value="home"
-      icon={<ChatIcon />}
-      sx={{
-        flex: 1,
-        minWidth: 0,
-        "& .MuiBottomNavigationAction-label": {
-          fontSize: "0.65rem",
-        },
-      }}
-    />
-    <BottomNavigationAction
-      label="Folder"
-      value="folder"
-      icon={<FolderIcon />}
-      sx={{
-        flex: 1,
-        minWidth: 0,
-        "& .MuiBottomNavigationAction-label": {
-          fontSize: "0.65rem",
-        },
-      }}
-    />
-  </BottomNavigation>
-</div> */}
 
     <div className="md:hidden fixed bottom-0 w-full">
       <BottomNavigation

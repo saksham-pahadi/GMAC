@@ -202,7 +202,7 @@ export default function Home() {
             <div className="w-2/3 h-2/3 flex items-center justify-center">
               <img className="relative happyspin left-[110%] bottom-20 mt-10   lg:left-[80%] lg:bottom-40 lg:mt-20 h-20 " src="chats.png" alt="" />
               <img className="relative updown3 left-[100%] mt-10 top-20  lg:left-[70%] lg:top-10 lg:mt-20 h-20 z-10 " src="coins.png" alt="" />
-               <img className="relative happyspin2 left-[150%] mt-10  top-20  lg:left-[115%] lg:top-30 lg:mt-20 h-20 z-10 " src="idea.png" alt="" />
+              <img className="relative happyspin2 left-[150%] mt-10  top-20  lg:left-[115%] lg:top-30 lg:mt-20 h-20 z-10 " src="idea.png" alt="" />
 
 
 
@@ -218,7 +218,7 @@ export default function Home() {
               <img className="relative spin duration-[10s] right-[100%]    lg:right-[63%] lg:bottom-10 lg:mt-20 h-20 z-8 " src="settings.png" alt="" />
 
               <img className="relative right-[140%]    lg:right-[95%] lg:bottom-10 rotate-[15deg] lg:mt-20 h-15 lg:h-20 z-10 " src="todo.png" alt="" />
-             
+
             </div>
           </SlideInRightModel>
         </div>
@@ -297,7 +297,9 @@ export default function Home() {
             <h2 className="sm:text-left text-4xl lg:text-7xl md:text-5xl font-bold text-center text-white pt-10 mx-5">Share - Engage - Fund - Repeat</h2>
 
 
-            <p className="text-center text-white w-full sm:w-1/2 md:w-2/3 sm:ml-5  sm:text-left mt-5 md:text-xl md:mt-7 lg:mt-10 lg:text-2xl ">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Voluptate iste nostrum aperiam odit qui ab quas corrupti sint, ratione, sapiente consectetur suscipit quos, perspiciatis quis.</p>
+            <p className="text-center font- text-white w-full sm:w-1/2 md:w-2/3 sm:ml-5  sm:text-left mt-5 md:text-xl md:mt-7 lg:mt-10 lg:text-3xl text-shadow-2xl">It transforms the platform from a simple crowdfunding site into a community ecosystem.
+              Instead of <b className="text-inherit">one-time donations</b>  creators build long-term relationships with supporters.
+              This loop encourages.</p>
           </div>
           <img className="h-50  sm:h-60 md:h-70 lg:h-80 relative   left-[30%] bottom-0 sm:bottom-65 sm:left-[68%]  md:left-[73%] md:bottom-75  lg:left-[80%] lg:bottom-85 z-5" src="developer.png" alt="" />
         </div>
